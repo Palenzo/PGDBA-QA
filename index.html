@@ -1034,33 +1034,38 @@ Special cases:
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Trigonometry.</div>
+        <div class="question-text">4. If sin θ + cos θ = 1, find sin θ cos θ.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, true)">A) 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) 1/2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 1</div>
+          <div class="option" onclick="selectOption(this, false)">D) -1/2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Trigonometry.
+          <strong>Answer: A) 0</strong><br>
+          Square both sides: (sin θ + cos θ)² = 1²<br>
+          sin²θ + 2sin θ cos θ + cos²θ = 1<br>
+          1 + 2sin θ cos θ = 1<br>
+          sin θ cos θ = <strong>0</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Trigonometry.</div>
+        <div class="question-text">5. Find the value of cos 0° + sin 90°.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 1</div>
+          <div class="option" onclick="selectOption(this, false)">D) √2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Trigonometry formula.
+          <strong>Answer: B) 2</strong><br>
+          cos 0° = 1<br>
+          sin 90° = 1<br>
+          Sum = 1 + 1 = <strong>2</strong>
         </div>
       </div>
     </div>
@@ -4382,49 +4387,56 @@ This is a homogeneous pair of lines through origin.</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Pair of Straight Lines.</div>
+        <div class="question-text">1. For what value of k is ax² + 2hxy + by² + 2gx + 2fy + c = 0 a pair of straight lines?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) Δ = 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) h² = ab</div>
+          <div class="option" onclick="selectOption(this, false)">C) g² = ac</div>
+          <div class="option" onclick="selectOption(this, false)">D) f² = bc</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Pair of Straight Lines fundamentals.
+          <strong>Answer: A) Δ = 0</strong><br>
+          For a pair of straight lines, the discriminant Δ = 0<br>
+          Where Δ is the determinant of the coefficient matrix
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Pair of Straight Lines.</div>
+        <div class="question-text">2. Find the angle between the pair of lines x² - 3xy + 2y² = 0.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 30°</div>
+          <div class="option" onclick="selectOption(this, true)">B) 45°</div>
+          <div class="option" onclick="selectOption(this, false)">C) 60°</div>
+          <div class="option" onclick="selectOption(this, false)">D) 90°</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Pair of Straight Lines problem.
+          <strong>Answer: B) 45°</strong><br>
+          For ax² + 2hxy + by² = 0:<br>
+          tan θ = 2√(h² - ab) / |a + b|<br>
+          Here a=1, h=-3/2, b=2<br>
+          tan θ = 2√(9/4 - 2) / |1 + 2| = 2√(1/4) / 3 = 1<br>
+          θ = <strong>45°</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Pair of Straight Lines.</div>
+        <div class="question-text">3. If the pair of lines ax² + 2hxy + by² = 0 are perpendicular, then:</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) h = 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) a = b</div>
+          <div class="option" onclick="selectOption(this, true)">C) a + b = 0</div>
+          <div class="option" onclick="selectOption(this, false)">D) h² = ab</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Pair of Straight Lines problem.
+          <strong>Answer: C) a + b = 0</strong><br>
+          For perpendicular lines, the angle between them is 90°<br>
+          This occurs when the coefficient of x² + coefficient of y² = 0<br>
+          Therefore: <strong>a + b = 0</strong>
         </div>
       </div>
 
