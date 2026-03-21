@@ -474,8 +474,27 @@
     border-radius: 12px;
     padding: 24px;
     margin-top: 20px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.4s ease;
   }
-  .practice-section.active { display: block; }
+  .practice-section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: slideIn 0.4s ease forwards;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
   
   .practice-header {
     font-family: 'JetBrains Mono', monospace;
@@ -717,49 +736,57 @@ ln((1+x)/(1−x)) = 2(x + x³/3 + x⁵/5 + ...)</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Logarithm.</div>
+        <div class="question-text">1. Simplify: log₅(125) + log₅(1/25)</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) 1</div>
+          <div class="option" onclick="selectOption(this, false)">B) 5</div>
+          <div class="option" onclick="selectOption(this, false)">C) 0</div>
+          <div class="option" onclick="selectOption(this, false)">D) 3</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Logarithm fundamentals.
+          <strong>Answer: A) 1</strong><br>
+          log₅(125) = log₅(5³) = 3<br>
+          log₅(1/25) = log₅(5⁻²) = -2<br>
+          Total = 3 + (-2) = <strong>1</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Logarithm.</div>
+        <div class="question-text">2. If log₂x + log₄x + log₈x = 11, find x.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 32</div>
+          <div class="option" onclick="selectOption(this, true)">B) 64</div>
+          <div class="option" onclick="selectOption(this, false)">C) 128</div>
+          <div class="option" onclick="selectOption(this, false)">D) 256</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Logarithm problem.
+          <strong>Answer: B) 64</strong><br>
+          Convert to base 2: log₂x + (log₂x)/2 + (log₂x)/3 = 11<br>
+          log₂x(1 + 1/2 + 1/3) = 11<br>
+          log₂x(11/6) = 11<br>
+          log₂x = 6 → x = 2⁶ = <strong>64</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Logarithm.</div>
+        <div class="question-text">3. Solve: logₓ(8) = 3/2</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2</div>
+          <div class="option" onclick="selectOption(this, false)">B) 3</div>
+          <div class="option" onclick="selectOption(this, true)">C) 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 16</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Logarithm problem.
+          <strong>Answer: C) 4</strong><br>
+          logₓ(8) = 3/2 means x^(3/2) = 8<br>
+          (x^(3/2))^(2/3) = 8^(2/3)<br>
+          x = (2³)^(2/3) = 2² = <strong>4</strong><br>
+          Verify: 4^(3/2) = (√4)³ = 2³ = 8 ✓
         </div>
       </div>
 
@@ -947,49 +974,61 @@ Special cases:
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Trigonometry.</div>
+        <div class="question-text">1. Find the value of: sin 30° + cos 60° - tan 45°</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) 1/2</div>
+          <div class="option" onclick="selectOption(this, false)">D) -1</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Trigonometry fundamentals.
+          <strong>Answer: A) 0</strong><br>
+          sin 30° = 1/2<br>
+          cos 60° = 1/2<br>
+          tan 45° = 1<br>
+          Result = 1/2 + 1/2 - 1 = <strong>0</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Trigonometry.</div>
+        <div class="question-text">2. Simplify: (sin 3θ)/(sin θ) - (cos 3θ)/(cos θ)</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2sin θ cos θ</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Trigonometry problem.
+          <strong>Answer: B) 2</strong><br>
+          sin 3θ = 3sin θ - 4sin³θ = sin θ(3 - 4sin²θ)<br>
+          cos 3θ = 4cos³θ - 3cos θ = cos θ(4cos²θ - 3)<br>
+          Expression = (3 - 4sin²θ) - (4cos²θ - 3)<br>
+          = 3 - 4sin²θ - 4cos²θ + 3<br>
+          = 6 - 4(sin²θ + cos²θ) = 6 - 4 = <strong>2</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Trigonometry.</div>
+        <div class="question-text">3. Find general solution: sin x + sin 3x + sin 5x + sin 7x = 0</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) x = nπ</div>
+          <div class="option" onclick="selectOption(this, false)">B) x = nπ/2</div>
+          <div class="option" onclick="selectOption(this, true)">C) x = nπ/4</div>
+          <div class="option" onclick="selectOption(this, false)">D) x = nπ/8</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Trigonometry problem.
+          <strong>Answer: C) x = nπ/4</strong><br>
+          Group: (sin x + sin 7x) + (sin 3x + sin 5x) = 0<br>
+          = 2sin 4x cos 3x + 2sin 4x cos x = 0<br>
+          = 2sin 4x(cos 3x + cos x) = 0<br>
+          = 2sin 4x · 2cos 2x cos x = 0<br>
+          Either sin 4x = 0 or cos 2x = 0 or cos x = 0<br>
+          General solution: <strong>x = nπ/4</strong>
         </div>
       </div>
 
@@ -1093,81 +1132,88 @@ Number of antisymmetric relations = 2^n · 3^(n(n-1)/2)</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Set Theory.</div>
+        <div class="question-text">1. If A = {1, 2, 3, 4} and B = {3, 4, 5, 6}, find n(A ∪ B).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) 6</div>
+          <div class="option" onclick="selectOption(this, false)">B) 8</div>
+          <div class="option" onclick="selectOption(this, false)">C) 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Set Theory fundamentals.
+          <strong>Answer: A) 6</strong><br>
+          A ∪ B = {1, 2, 3, 4, 5, 6}<br>
+          Counting all unique elements: <strong>6 elements</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Set Theory.</div>
+        <div class="question-text">2. In a class of 100 students, 60 study Math, 50 study Physics, and 30 study both. How many study neither?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 10</div>
+          <div class="option" onclick="selectOption(this, true)">B) 20</div>
+          <div class="option" onclick="selectOption(this, false)">C) 30</div>
+          <div class="option" onclick="selectOption(this, false)">D) 40</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Set Theory problem.
+          <strong>Answer: B) 20</strong><br>
+          n(M ∪ P) = n(M) + n(P) - n(M ∩ P)<br>
+          n(M ∪ P) = 60 + 50 - 30 = 80<br>
+          Students studying neither = 100 - 80 = <strong>20</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Set Theory.</div>
+        <div class="question-text">3. If n(A) = 20, n(B) = 30, n(A ∪ B) = 40, find n(A × B).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 400</div>
+          <div class="option" onclick="selectOption(this, true)">B) 600</div>
+          <div class="option" onclick="selectOption(this, false)">C) 800</div>
+          <div class="option" onclick="selectOption(this, false)">D) 100</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Set Theory problem.
+          <strong>Answer: B) 600</strong><br>
+          For Cartesian product: n(A × B) = n(A) × n(B)<br>
+          n(A × B) = 20 × 30 = <strong>600</strong><br>
+          Note: n(A ∪ B) is irrelevant for this calculation
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Set Theory.</div>
+        <div class="question-text">4. If A = {x : x is a prime number less than 10}, find n(P(A)).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 4</div>
+          <div class="option" onclick="selectOption(this, false)">B) 8</div>
+          <div class="option" onclick="selectOption(this, true)">C) 16</div>
+          <div class="option" onclick="selectOption(this, false)">D) 32</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Set Theory.
+          <strong>Answer: C) 16</strong><br>
+          A = {2, 3, 5, 7}, so n(A) = 4<br>
+          Number of subsets = n(P(A)) = 2ⁿ = 2⁴ = <strong>16</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Set Theory.</div>
+        <div class="question-text">5. If A = {1, 2, 3} and B = {2, 3, 4}, find A ∩ B.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) {1, 2, 3, 4}</div>
+          <div class="option" onclick="selectOption(this, true)">B) {2, 3}</div>
+          <div class="option" onclick="selectOption(this, false)">C) {1, 4}</div>
+          <div class="option" onclick="selectOption(this, false)">D) {1}</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Set Theory formula.
+          <strong>Answer: B) {2, 3}</strong><br>
+          Intersection contains only common elements<br>
+          A ∩ B = <strong>{2, 3}</strong>
         </div>
       </div>
     </div>
@@ -1224,81 +1270,91 @@ Matrix representation: M_R is 0-1 matrix
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Relations.</div>
+        <div class="question-text">1. Let R = {(1,1), (2,2), (3,3), (1,2)} on A = {1, 2, 3}. Is R reflexive?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) Yes</div>
+          <div class="option" onclick="selectOption(this, false)">B) No</div>
+          <div class="option" onclick="selectOption(this, false)">C) Cannot determine</div>
+          <div class="option" onclick="selectOption(this, false)">D) Only if symmetric</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Relations fundamentals.
+          <strong>Answer: A) Yes</strong><br>
+          For reflexive: (a,a) ∈ R for all a ∈ A<br>
+          We have (1,1), (2,2), (3,3) ∈ R<br>
+          Therefore, R is <strong>reflexive</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Relations.</div>
+        <div class="question-text">2. R = {(1,2), (2,1), (2,3), (3,2)} on A = {1, 2, 3}. Check if R is symmetric and transitive.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) Both symmetric and transitive</div>
+          <div class="option" onclick="selectOption(this, true)">B) Symmetric but not transitive</div>
+          <div class="option" onclick="selectOption(this, false)">C) Transitive but not symmetric</div>
+          <div class="option" onclick="selectOption(this, false)">D) Neither symmetric nor transitive</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Relations problem.
+          <strong>Answer: B) Symmetric but not transitive</strong><br>
+          Symmetric: (1,2)∈R and (2,1)∈R ✓, (2,3)∈R and (3,2)∈R ✓<br>
+          Transitive: (1,2)∈R and (2,3)∈R but (1,3)∉R ✗<br>
+          R is <strong>symmetric but not transitive</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Relations.</div>
+        <div class="question-text">3. How many equivalence relations are possible on a set with 3 elements?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 3</div>
+          <div class="option" onclick="selectOption(this, false)">B) 4</div>
+          <div class="option" onclick="selectOption(this, true)">C) 5</div>
+          <div class="option" onclick="selectOption(this, false)">D) 6</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Relations problem.
+          <strong>Answer: C) 5</strong><br>
+          Number of equivalence relations = Bell number B(3) = 5<br>
+          Partitions: {{1,2,3}}, {{1,2},{3}}, {{1,3},{2}}, {{2,3},{1}}, {{1},{2},{3}}<br>
+          Total: <strong>5 equivalence relations</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Relations.</div>
+        <div class="question-text">4. If R is a relation on A = {1, 2, 3, 4} with 16 ordered pairs, what is R?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) Empty relation</div>
+          <div class="option" onclick="selectOption(this, false)">B) Identity relation</div>
+          <div class="option" onclick="selectOption(this, true)">C) Universal relation</div>
+          <div class="option" onclick="selectOption(this, false)">D) Partial order</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Relations.
+          <strong>Answer: C) Universal relation</strong><br>
+          Maximum possible pairs on A = n² = 4² = 16<br>
+          Since R has 16 pairs, R = A × A<br>
+          This is the <strong>universal relation</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Relations.</div>
+        <div class="question-text">5. R = {(1,1), (2,2), (3,3), (1,2)} on {1, 2, 3}. Is R antisymmetric?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) No, because (1,1) exists</div>
+          <div class="option" onclick="selectOption(this, true)">B) Yes, no violation of antisymmetry</div>
+          <div class="option" onclick="selectOption(this, false)">C) No, because (2,1) doesn't exist</div>
+          <div class="option" onclick="selectOption(this, false)">D) Cannot determine</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Relations formula.
+          <strong>Answer: B) Yes, no violation of antisymmetry</strong><br>
+          Antisymmetric: (a,b)∈R and (b,a)∈R → a=b<br>
+          (1,2)∈R but (2,1)∉R, so no violation<br>
+          R is <strong>antisymmetric</strong>
         </div>
       </div>
     </div>
@@ -1443,81 +1499,95 @@ Even×Even=Even, Odd×Odd=Even, Even×Odd=Odd</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Functions.</div>
+        <div class="question-text">1. Find the domain of f(x) = √(x - 3).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) x > 3</div>
+          <div class="option" onclick="selectOption(this, true)">B) x ≥ 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) x < 3</div>
+          <div class="option" onclick="selectOption(this, false)">D) All real numbers</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Functions fundamentals.
+          <strong>Answer: B) x ≥ 3</strong><br>
+          For square root to be defined: x - 3 ≥ 0<br>
+          Therefore: x ≥ 3<br>
+          Domain: <strong>[3, ∞)</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Functions.</div>
+        <div class="question-text">2. If f(x) = 2x + 3 and g(x) = x², find (f ∘ g)(x).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2x² + 3x</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2x² + 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) 4x² + 12x + 9</div>
+          <div class="option" onclick="selectOption(this, false)">D) x² + 3</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Functions problem.
+          <strong>Answer: B) 2x² + 3</strong><br>
+          (f ∘ g)(x) = f(g(x)) = f(x²)<br>
+          = 2(x²) + 3<br>
+          = <strong>2x² + 3</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Functions.</div>
+        <div class="question-text">3. If f(x) = (3x + 2)/(x - 1), find f⁻¹(x).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) (x - 1)/(3x + 2)</div>
+          <div class="option" onclick="selectOption(this, false)">B) (2x + 1)/(x - 3)</div>
+          <div class="option" onclick="selectOption(this, true)">C) (x + 2)/(x - 3)</div>
+          <div class="option" onclick="selectOption(this, false)">D) (3x - 2)/(x + 1)</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Functions problem.
+          <strong>Answer: C) (x + 2)/(x - 3)</strong><br>
+          Let y = (3x + 2)/(x - 1)<br>
+          y(x - 1) = 3x + 2<br>
+          yx - y = 3x + 2<br>
+          yx - 3x = y + 2<br>
+          x(y - 3) = y + 2<br>
+          x = (y + 2)/(y - 3)<br>
+          f⁻¹(x) = <strong>(x + 2)/(x - 3)</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Functions.</div>
+        <div class="question-text">4. Is f(x) = x³ one-to-one and onto from R to R?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) One-to-one but not onto</div>
+          <div class="option" onclick="selectOption(this, false)">B) Onto but not one-to-one</div>
+          <div class="option" onclick="selectOption(this, true)">C) Both one-to-one and onto (bijective)</div>
+          <div class="option" onclick="selectOption(this, false)">D) Neither one-to-one nor onto</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Functions.
+          <strong>Answer: C) Both one-to-one and onto (bijective)</strong><br>
+          One-to-one: x₁³ = x₂³ ⟹ x₁ = x₂ ✓<br>
+          Onto: For any y ∈ R, x = ∛y ∈ R exists ✓<br>
+          f(x) = x³ is <strong>bijective</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Functions.</div>
+        <div class="question-text">5. Find the range of f(x) = x² for domain [-2, 3].</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) [-2, 3]</div>
+          <div class="option" onclick="selectOption(this, true)">B) [0, 9]</div>
+          <div class="option" onclick="selectOption(this, false)">C) [0, 4]</div>
+          <div class="option" onclick="selectOption(this, false)">D) [4, 9]</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Functions formula.
+          <strong>Answer: B) [0, 9]</strong><br>
+          Minimum at x = 0: f(0) = 0<br>
+          Maximum at x = 3: f(3) = 9<br>
+          Range: <strong>[0, 9]</strong>
         </div>
       </div>
     </div>
@@ -1611,81 +1681,90 @@ lim (n!)^(1/n)/n = 1/e  (Stirling)</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Limits.</div>
+        <div class="question-text">1. Evaluate: lim(x→3) (x² - 9)/(x - 3)</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) 3</div>
+          <div class="option" onclick="selectOption(this, true)">C) 6</div>
+          <div class="option" onclick="selectOption(this, false)">D) ∞</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Limits fundamentals.
+          <strong>Answer: C) 6</strong><br>
+          Factor: (x² - 9)/(x - 3) = (x - 3)(x + 3)/(x - 3)<br>
+          Cancel: x + 3<br>
+          lim(x→3) (x + 3) = 3 + 3 = <strong>6</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Limits.</div>
+        <div class="question-text">2. Evaluate: lim(x→0) (sin 3x)/(2x)</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) 3/2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 2/3</div>
+          <div class="option" onclick="selectOption(this, false)">D) 0</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Limits problem.
+          <strong>Answer: B) 3/2</strong><br>
+          = (3/2) · lim(x→0) (sin 3x)/(3x)<br>
+          Using lim(θ→0) (sin θ)/θ = 1<br>
+          = (3/2) · 1 = <strong>3/2</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Limits.</div>
+        <div class="question-text">3. Evaluate: lim(x→∞) (3x² + 2x + 1)/(2x² - x + 5)</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) 1</div>
+          <div class="option" onclick="selectOption(this, true)">C) 3/2</div>
+          <div class="option" onclick="selectOption(this, false)">D) ∞</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Limits problem.
+          <strong>Answer: C) 3/2</strong><br>
+          Divide by highest power x²:<br>
+          lim(x→∞) (3 + 2/x + 1/x²)/(2 - 1/x + 5/x²)<br>
+          = 3/2 = <strong>3/2</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Limits.</div>
+        <div class="question-text">4. Evaluate: lim(x→0) (eˣ - 1)/x</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, true)">B) 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) e</div>
+          <div class="option" onclick="selectOption(this, false)">D) ∞</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Limits.
+          <strong>Answer: B) 1</strong><br>
+          Standard limit: lim(x→0) (eˣ - 1)/x = 1<br>
+          Or use L'Hôpital's rule: lim(x→0) eˣ/1 = <strong>1</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Limits.</div>
+        <div class="question-text">5. If lim(x→2) f(x) = 5 and lim(x→2) g(x) = 3, find lim(x→2) [2f(x) - g(x)].</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 5</div>
+          <div class="option" onclick="selectOption(this, true)">B) 7</div>
+          <div class="option" onclick="selectOption(this, false)">C) 10</div>
+          <div class="option" onclick="selectOption(this, false)">D) 13</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Limits formula.
+          <strong>Answer: B) 7</strong><br>
+          lim(x→2) [2f(x) - g(x)] = 2·lim f(x) - lim g(x)<br>
+          = 2(5) - 3<br>
+          = <strong>7</strong>
         </div>
       </div>
     </div>
@@ -1764,81 +1843,89 @@ Algebra: f±g, fg, f/g (g≠0) all continuous if f,g are</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Continuity.</div>
+        <div class="question-text">1. Is f(x) = |x| continuous at x = 0?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) Yes, continuous</div>
+          <div class="option" onclick="selectOption(this, false)">B) No, discontinuous</div>
+          <div class="option" onclick="selectOption(this, false)">C) Only left continuous</div>
+          <div class="option" onclick="selectOption(this, false)">D) Only right continuous</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Continuity fundamentals.
+          <strong>Answer: A) Yes, continuous</strong><br>
+          lim(x→0⁻) |x| = 0, lim(x→0⁺) |x| = 0<br>
+          f(0) = 0<br>
+          All three conditions satisfied: <strong>Continuous</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Continuity.</div>
+        <div class="question-text">2. Find k for f(x) to be continuous at x = 2:<br>f(x) = {(x² - 4)/(x - 2), x ≠ 2; k, x = 2}</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2</div>
+          <div class="option" onclick="selectOption(this, false)">B) 0</div>
+          <div class="option" onclick="selectOption(this, true)">C) 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 8</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Continuity problem.
+          <strong>Answer: C) 4</strong><br>
+          lim(x→2) (x² - 4)/(x - 2) = lim(x→2) (x - 2)(x + 2)/(x - 2)<br>
+          = lim(x→2) (x + 2) = 4<br>
+          For continuity: k = <strong>4</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Continuity.</div>
+        <div class="question-text">3. At how many points is f(x) = [[x]] (greatest integer function) discontinuous in [0, 5]?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 4</div>
+          <div class="option" onclick="selectOption(this, true)">B) 5</div>
+          <div class="option" onclick="selectOption(this, false)">C) 6</div>
+          <div class="option" onclick="selectOption(this, false)">D) 0</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Continuity problem.
+          <strong>Answer: B) 5</strong><br>
+          Greatest integer function is discontinuous at all integers<br>
+          In [0, 5]: discontinuous at 1, 2, 3, 4, 5<br>
+          Total: <strong>5 points</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Continuity.</div>
+        <div class="question-text">4. If f(x) = {sin x/x, x ≠ 0; k, x = 0} is continuous at x = 0, find k.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, true)">B) 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) π</div>
+          <div class="option" onclick="selectOption(this, false)">D) ∞</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Continuity.
+          <strong>Answer: B) 1</strong><br>
+          lim(x→0) (sin x)/x = 1 (standard limit)<br>
+          For continuity: k = <strong>1</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Continuity.</div>
+        <div class="question-text">5. Which function is continuous everywhere?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) f(x) = 1/x</div>
+          <div class="option" onclick="selectOption(this, true)">B) f(x) = x³ + 2x + 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) f(x) = tan x</div>
+          <div class="option" onclick="selectOption(this, false)">D) f(x) = [[x]]</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Continuity formula.
+          <strong>Answer: B) f(x) = x³ + 2x + 1</strong><br>
+          Polynomials are continuous everywhere<br>
+          A) discontinuous at x=0, C) discontinuous at x=π/2+nπ, D) discontinuous at integers
         </div>
       </div>
     </div>
@@ -1912,81 +1999,93 @@ then set specific values to find f'(x)</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Differentiability.</div>
+        <div class="question-text">1. Is f(x) = |x| differentiable at x = 0?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) Yes, differentiable</div>
+          <div class="option" onclick="selectOption(this, true)">B) No, not differentiable</div>
+          <div class="option" onclick="selectOption(this, false)">C) Only left differentiable</div>
+          <div class="option" onclick="selectOption(this, false)">D) Depends on the value</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Differentiability fundamentals.
+          <strong>Answer: B) No, not differentiable</strong><br>
+          LHD at x=0: lim(h→0⁻) |h|/h = -1<br>
+          RHD at x=0: lim(h→0⁺) |h|/h = +1<br>
+          LHD ≠ RHD, so <strong>not differentiable</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Differentiability.</div>
+        <div class="question-text">2. Find f'(2) using first principles if f(x) = x².</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2</div>
+          <div class="option" onclick="selectOption(this, true)">B) 4</div>
+          <div class="option" onclick="selectOption(this, false)">C) 6</div>
+          <div class="option" onclick="selectOption(this, false)">D) 8</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Differentiability problem.
+          <strong>Answer: B) 4</strong><br>
+          f'(2) = lim(h→0) [(2+h)² - 4]/h<br>
+          = lim(h→0) [4 + 4h + h² - 4]/h<br>
+          = lim(h→0) (4h + h²)/h = 4<br>
+          f'(2) = <strong>4</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Differentiability.</div>
+        <div class="question-text">3. If f(x) = {x² sin(1/x), x ≠ 0; 0, x = 0}, is f differentiable at x = 0?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) Yes, f'(0) = 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) No, not differentiable</div>
+          <div class="option" onclick="selectOption(this, false)">C) Yes, f'(0) = 1</div>
+          <div class="option" onclick="selectOption(this, false)">D) Cannot determine</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Differentiability problem.
+          <strong>Answer: A) Yes, f'(0) = 0</strong><br>
+          f'(0) = lim(h→0) [h² sin(1/h) - 0]/h<br>
+          = lim(h→0) h sin(1/h)<br>
+          Since |sin(1/h)| ≤ 1: |h sin(1/h)| ≤ |h| → 0<br>
+          f'(0) = <strong>0</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Differentiability.</div>
+        <div class="question-text">4. Which statement is TRUE about differentiability and continuity?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) Continuous ⟹ Differentiable</div>
+          <div class="option" onclick="selectOption(this, true)">B) Differentiable ⟹ Continuous</div>
+          <div class="option" onclick="selectOption(this, false)">C) Both are equivalent</div>
+          <div class="option" onclick="selectOption(this, false)">D) Neither implies the other</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Differentiability.
+          <strong>Answer: B) Differentiable ⟹ Continuous</strong><br>
+          Differentiability implies continuity<br>
+          But continuity doesn't imply differentiability<br>
+          Example: |x| is continuous but not differentiable at 0
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Differentiability.</div>
+        <div class="question-text">5. If f(x) = x³, find f'(x) using first principles.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) x²</div>
+          <div class="option" onclick="selectOption(this, false)">B) 2x²</div>
+          <div class="option" onclick="selectOption(this, true)">C) 3x²</div>
+          <div class="option" onclick="selectOption(this, false)">D) x³</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Differentiability formula.
+          <strong>Answer: C) 3x²</strong><br>
+          f'(x) = lim(h→0) [(x+h)³ - x³]/h<br>
+          = lim(h→0) [3x²h + 3xh² + h³]/h<br>
+          = lim(h→0) (3x² + 3xh + h²) = <strong>3x²</strong>
         </div>
       </div>
     </div>
@@ -2074,81 +2173,91 @@ Example: diff sin(x²) w.r.t. cos(x³):
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Methods of Differentiation.</div>
+        <div class="question-text">1. Find dy/dx if y = x² · sin x.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2x sin x</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2x sin x + x² cos x</div>
+          <div class="option" onclick="selectOption(this, false)">C) x² cos x</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2x cos x</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Methods of Differentiation fundamentals.
+          <strong>Answer: B) 2x sin x + x² cos x</strong><br>
+          Using product rule: (uv)' = u'v + uv'<br>
+          dy/dx = 2x · sin x + x² · cos x<br>
+          = <strong>2x sin x + x² cos x</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Methods of Differentiation.</div>
+        <div class="question-text">2. Find dy/dx if y = (x² + 1)/(x - 1).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2x/(x - 1)</div>
+          <div class="option" onclick="selectOption(this, false)">B) (x² - 2x - 1)/(x - 1)²</div>
+          <div class="option" onclick="selectOption(this, true)">C) (x² - 2x - 1)/(x - 1)²</div>
+          <div class="option" onclick="selectOption(this, false)">D) (2x - 1)/(x - 1)²</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Methods of Differentiation problem.
+          <strong>Answer: C) (x² - 2x - 1)/(x - 1)²</strong><br>
+          Using quotient rule: (u/v)' = (u'v - uv')/v²<br>
+          = [2x(x-1) - (x²+1)(1)]/(x-1)²<br>
+          = [2x² - 2x - x² - 1]/(x-1)²<br>
+          = <strong>(x² - 2x - 1)/(x - 1)²</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Methods of Differentiation.</div>
+        <div class="question-text">3. Find dy/dx if y = sin(x²).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) cos(x²)</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2x cos(x²)</div>
+          <div class="option" onclick="selectOption(this, false)">C) 2x sin(x²)</div>
+          <div class="option" onclick="selectOption(this, false)">D) -2x sin(x²)</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Methods of Differentiation problem.
+          <strong>Answer: B) 2x cos(x²)</strong><br>
+          Using chain rule: dy/dx = dy/du · du/dx<br>
+          Let u = x², so y = sin u<br>
+          dy/dx = cos u · 2x = <strong>2x cos(x²)</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Methods of Differentiation.</div>
+        <div class="question-text">4. Find dy/dx if x² + y² = 25 (implicit differentiation).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, true)">A) -x/y</div>
+          <div class="option" onclick="selectOption(this, false)">B) x/y</div>
+          <div class="option" onclick="selectOption(this, false)">C) -y/x</div>
+          <div class="option" onclick="selectOption(this, false)">D) y/x</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Methods of Differentiation.
+          <strong>Answer: A) -x/y</strong><br>
+          Differentiate both sides: 2x + 2y(dy/dx) = 0<br>
+          2y(dy/dx) = -2x<br>
+          dy/dx = <strong>-x/y</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Methods of Differentiation.</div>
+        <div class="question-text">5. Find d²y/dx² if y = x⁴.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 4x³</div>
+          <div class="option" onclick="selectOption(this, true)">B) 12x²</div>
+          <div class="option" onclick="selectOption(this, false)">C) 24x</div>
+          <div class="option" onclick="selectOption(this, false)">D) 24</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Methods of Differentiation formula.
+          <strong>Answer: B) 12x²</strong><br>
+          First derivative: dy/dx = 4x³<br>
+          Second derivative: d²y/dx² = <strong>12x²</strong>
         </div>
       </div>
     </div>
@@ -2267,81 +2376,90 @@ Jensen's Inequality:
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Application of Derivatives.</div>
+        <div class="question-text">1. Find the slope of tangent to y = x³ at x = 2.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 6</div>
+          <div class="option" onclick="selectOption(this, false)">B) 8</div>
+          <div class="option" onclick="selectOption(this, true)">C) 12</div>
+          <div class="option" onclick="selectOption(this, false)">D) 16</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Application of Derivatives fundamentals.
+          <strong>Answer: C) 12</strong><br>
+          dy/dx = 3x²<br>
+          At x = 2: slope = 3(2²) = <strong>12</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Application of Derivatives.</div>
+        <div class="question-text">2. Find critical points of f(x) = x³ - 3x + 2.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) x = 0, 3</div>
+          <div class="option" onclick="selectOption(this, true)">B) x = ±1</div>
+          <div class="option" onclick="selectOption(this, false)">C) x = 1, 2</div>
+          <div class="option" onclick="selectOption(this, false)">D) x = -1, 3</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Application of Derivatives problem.
+          <strong>Answer: B) x = ±1</strong><br>
+          f'(x) = 3x² - 3 = 0<br>
+          3(x² - 1) = 0<br>
+          x² = 1 → x = <strong>±1</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Application of Derivatives.</div>
+        <div class="question-text">3. Find maximum value of f(x) = x³ - 3x² + 2 on [-1, 3].</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) -2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Application of Derivatives problem.
+          <strong>Answer: B) 2</strong><br>
+          f'(x) = 3x² - 6x = 3x(x - 2) = 0 → x = 0, 2<br>
+          f(-1) = -2, f(0) = 2, f(2) = -2, f(3) = 2<br>
+          Maximum = <strong>2</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Application of Derivatives.</div>
+        <div class="question-text">4. The rate of change of area of a circle with respect to radius when r = 5 is:</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 5π</div>
+          <div class="option" onclick="selectOption(this, true)">B) 10π</div>
+          <div class="option" onclick="selectOption(this, false)">C) 25π</div>
+          <div class="option" onclick="selectOption(this, false)">D) 50π</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Application of Derivatives.
+          <strong>Answer: B) 10π</strong><br>
+          A = πr²<br>
+          dA/dr = 2πr<br>
+          At r = 5: dA/dr = 2π(5) = <strong>10π</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Application of Derivatives.</div>
+        <div class="question-text">5. At which point is f(x) = x² - 4x + 5 minimum?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) x = 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) x = 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) x = 3</div>
+          <div class="option" onclick="selectOption(this, false)">D) x = 4</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Application of Derivatives formula.
+          <strong>Answer: B) x = 2</strong><br>
+          f'(x) = 2x - 4 = 0<br>
+          x = 2<br>
+          f''(x) = 2 > 0, so minimum at x = <strong>2</strong>
         </div>
       </div>
     </div>
@@ -2450,81 +2568,89 @@ Jₙ = ∫cosⁿx dx:
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Indefinite Integration.</div>
+        <div class="question-text">1. Evaluate: ∫x⁴ dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) x⁴ + C</div>
+          <div class="option" onclick="selectOption(this, true)">B) x⁵/5 + C</div>
+          <div class="option" onclick="selectOption(this, false)">C) 4x³ + C</div>
+          <div class="option" onclick="selectOption(this, false)">D) x⁵ + C</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Indefinite Integration fundamentals.
+          <strong>Answer: B) x⁵/5 + C</strong><br>
+          ∫xⁿ dx = xⁿ⁺¹/(n+1) + C<br>
+          ∫x⁴ dx = <strong>x⁵/5 + C</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Indefinite Integration.</div>
+        <div class="question-text">2. Evaluate: ∫(2x + 3)⁴ dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) (2x + 3)⁵/5 + C</div>
+          <div class="option" onclick="selectOption(this, true)">B) (2x + 3)⁵/10 + C</div>
+          <div class="option" onclick="selectOption(this, false)">C) 2(2x + 3)⁵ + C</div>
+          <div class="option" onclick="selectOption(this, false)">D) (2x + 3)⁴/4 + C</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Indefinite Integration problem.
+          <strong>Answer: B) (2x + 3)⁵/10 + C</strong><br>
+          Let u = 2x + 3, du = 2dx<br>
+          ∫u⁴ · (du/2) = u⁵/10 + C<br>
+          = <strong>(2x + 3)⁵/10 + C</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Indefinite Integration.</div>
+        <div class="question-text">3. Evaluate: ∫x·eˣ dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) xeˣ + C</div>
+          <div class="option" onclick="selectOption(this, true)">B) eˣ(x - 1) + C</div>
+          <div class="option" onclick="selectOption(this, false)">C) eˣ(x + 1) + C</div>
+          <div class="option" onclick="selectOption(this, false)">D) x²eˣ/2 + C</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Indefinite Integration problem.
+          <strong>Answer: B) eˣ(x - 1) + C</strong><br>
+          Using integration by parts: ∫u dv = uv - ∫v du<br>
+          u = x, dv = eˣdx → du = dx, v = eˣ<br>
+          = xeˣ - ∫eˣdx = xeˣ - eˣ + C<br>
+          = <strong>eˣ(x - 1) + C</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Indefinite Integration.</div>
+        <div class="question-text">4. Evaluate: ∫1/(x² + 4) dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) tan⁻¹(x/2) + C</div>
+          <div class="option" onclick="selectOption(this, true)">B) (1/2)tan⁻¹(x/2) + C</div>
+          <div class="option" onclick="selectOption(this, false)">C) 2tan⁻¹(x/2) + C</div>
+          <div class="option" onclick="selectOption(this, false)">D) tan⁻¹(x) + C</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Indefinite Integration.
+          <strong>Answer: B) (1/2)tan⁻¹(x/2) + C</strong><br>
+          ∫1/(x² + a²) dx = (1/a)tan⁻¹(x/a) + C<br>
+          Here a² = 4, so a = 2<br>
+          = <strong>(1/2)tan⁻¹(x/2) + C</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Indefinite Integration.</div>
+        <div class="question-text">5. Evaluate: ∫cos x dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) -sin x + C</div>
+          <div class="option" onclick="selectOption(this, true)">B) sin x + C</div>
+          <div class="option" onclick="selectOption(this, false)">C) cos x + C</div>
+          <div class="option" onclick="selectOption(this, false)">D) -cos x + C</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Indefinite Integration formula.
+          <strong>Answer: B) sin x + C</strong><br>
+          Standard integral: ∫cos x dx = <strong>sin x + C</strong>
         </div>
       </div>
     </div>
@@ -2608,81 +2734,89 @@ lim (n!/ nⁿ)^(1/n) = 1/e  (from ∫₀¹ ln x dx)</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Definite Integration.</div>
+        <div class="question-text">1. Evaluate: ∫₀² 2x dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2</div>
+          <div class="option" onclick="selectOption(this, true)">B) 4</div>
+          <div class="option" onclick="selectOption(this, false)">C) 6</div>
+          <div class="option" onclick="selectOption(this, false)">D) 8</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Definite Integration fundamentals.
+          <strong>Answer: B) 4</strong><br>
+          ∫2x dx = x²<br>
+          [x²]₀² = 2² - 0² = <strong>4</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Definite Integration.</div>
+        <div class="question-text">2. Evaluate: ∫₀^(π/2) sin x dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, true)">B) 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) π/2</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Definite Integration problem.
+          <strong>Answer: B) 1</strong><br>
+          ∫sin x dx = -cos x<br>
+          [-cos x]₀^(π/2) = -cos(π/2) - (-cos 0)<br>
+          = 0 - (-1) = <strong>1</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Definite Integration.</div>
+        <div class="question-text">3. If ∫₀ᵃ x² dx = 9, find a (a > 0).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2</div>
+          <div class="option" onclick="selectOption(this, true)">B) 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 9</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Definite Integration problem.
+          <strong>Answer: B) 3</strong><br>
+          [x³/3]₀ᵃ = a³/3 - 0 = 9<br>
+          a³/3 = 9<br>
+          a³ = 27 → a = <strong>3</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Definite Integration.</div>
+        <div class="question-text">4. Using property ∫₀ᵃ f(x)dx = ∫₀ᵃ f(a-x)dx, evaluate ∫₀^π x sin x dx / ∫₀^π sin x dx.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) π/4</div>
+          <div class="option" onclick="selectOption(this, true)">C) π/2</div>
+          <div class="option" onclick="selectOption(this, false)">D) π</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Definite Integration.
+          <strong>Answer: C) π/2</strong><br>
+          Let I = ∫₀^π x sin x dx = ∫₀^π (π-x) sin x dx<br>
+          2I = π∫₀^π sin x dx<br>
+          I / ∫₀^π sin x dx = <strong>π/2</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Definite Integration.</div>
+        <div class="question-text">5. Evaluate: ∫₁³ 1/x dx</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) ln 2</div>
+          <div class="option" onclick="selectOption(this, true)">B) ln 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) ln 3 - ln 1</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Definite Integration formula.
+          <strong>Answer: B) ln 3</strong><br>
+          [ln|x|]₁³ = ln 3 - ln 1<br>
+          = ln 3 - 0 = <strong>ln 3</strong>
         </div>
       </div>
     </div>
@@ -2741,81 +2875,88 @@ Area between two polar curves r₁ and r₂ (r₂>r₁):
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Area Under Curves.</div>
+        <div class="question-text">1. Find area under y = x from x = 0 to x = 2.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 3</div>
+          <div class="option" onclick="selectOption(this, false)">D) 4</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Area Under Curves fundamentals.
+          <strong>Answer: B) 2</strong><br>
+          Area = ∫₀² x dx = [x²/2]₀²<br>
+          = 4/2 - 0 = <strong>2 sq units</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Area Under Curves.</div>
+        <div class="question-text">2. Find area between y = x² and y = x from x = 0 to x = 1.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1/2</div>
+          <div class="option" onclick="selectOption(this, false)">B) 1/3</div>
+          <div class="option" onclick="selectOption(this, true)">C) 1/6</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1/12</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Area Under Curves problem.
+          <strong>Answer: C) 1/6</strong><br>
+          Area = ∫₀¹ (x - x²) dx<br>
+          = [x²/2 - x³/3]₀¹<br>
+          = 1/2 - 1/3 = <strong>1/6 sq units</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Area Under Curves.</div>
+        <div class="question-text">3. Find total area enclosed by y = sin x and x-axis from x = 0 to x = 2π.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 0</div>
+          <div class="option" onclick="selectOption(this, false)">B) 2</div>
+          <div class="option" onclick="selectOption(this, true)">C) 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2π</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Area Under Curves problem.
+          <strong>Answer: C) 4</strong><br>
+          Area = |∫₀^π sin x dx| + |∫_π^(2π) sin x dx|<br>
+          = |2| + |-2| = 2 + 2 = <strong>4 sq units</strong><br>
+          (Use absolute values for total area)
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Area Under Curves.</div>
+        <div class="question-text">4. Find area of circle x² + y² = 4 in first quadrant.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2π</div>
+          <div class="option" onclick="selectOption(this, true)">B) π</div>
+          <div class="option" onclick="selectOption(this, false)">C) 4π</div>
+          <div class="option" onclick="selectOption(this, false)">D) π/2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Area Under Curves.
+          <strong>Answer: B) π</strong><br>
+          Total area = πr² = π(2²) = 4π<br>
+          First quadrant = 4π/4 = <strong>π sq units</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Area Under Curves.</div>
+        <div class="question-text">5. Area bounded by y = 4, x-axis, x = 0 and x = 3 is:</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 4</div>
+          <div class="option" onclick="selectOption(this, false)">B) 7</div>
+          <div class="option" onclick="selectOption(this, true)">C) 12</div>
+          <div class="option" onclick="selectOption(this, false)">D) 16</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Area Under Curves formula.
+          <strong>Answer: C) 12</strong><br>
+          This forms a rectangle: length × width<br>
+          = 4 × 3 = <strong>12 sq units</strong>
         </div>
       </div>
     </div>
@@ -2930,77 +3071,92 @@ Finding the common root:
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Quadratics.</div>
+        <div class="question-text">1. Find roots of x² - 5x + 6 = 0.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1, 6</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2, 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) -2, -3</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1, 5</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Quadratics fundamentals.
+          <strong>Answer: B) 2, 3</strong><br>
+          (x - 2)(x - 3) = 0<br>
+          x = <strong>2, 3</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Quadratics.</div>
+        <div class="question-text">2. If α, β are roots of x² - 3x + 2 = 0, find α² + β².</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 3</div>
+          <div class="option" onclick="selectOption(this, false)">B) 4</div>
+          <div class="option" onclick="selectOption(this, true)">C) 5</div>
+          <div class="option" onclick="selectOption(this, false)">D) 9</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Quadratics problem.
+          <strong>Answer: C) 5</strong><br>
+          α + β = 3, αβ = 2<br>
+          α² + β² = (α + β)² - 2αβ<br>
+          = 3² - 2(2) = 9 - 4 = <strong>5</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Quadratics.</div>
+        <div class="question-text">3. For what values of k does x² + kx + 4 = 0 have real roots?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) k ≥ 2</div>
+          <div class="option" onclick="selectOption(this, false)">B) k ≤ -4 or k ≥ 4</div>
+          <div class="option" onclick="selectOption(this, true)">C) k ≤ -4 or k ≥ 4</div>
+          <div class="option" onclick="selectOption(this, false)">D) All k</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Quadratics problem.
+          <strong>Answer: C) k ≤ -4 or k ≥ 4</strong><br>
+          For real roots: D ≥ 0<br>
+          k² - 16 ≥ 0<br>
+          (k - 4)(k + 4) ≥ 0<br>
+          <strong>k ≤ -4 or k ≥ 4</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Quadratics.</div>
+        <div class="question-text">4. The nature of roots of 2x² + 5x + 3 = 0 is:</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) Real and equal</div>
+          <div class="option" onclick="selectOption(this, true)">B) Real and distinct</div>
+          <div class="option" onclick="selectOption(this, false)">C) Imaginary</div>
+          <div class="option" onclick="selectOption(this, false)">D) Cannot determine</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Quadratics.
+          <strong>Answer: B) Real and distinct</strong><br>
+          D = b² - 4ac = 25 - 24 = 1 > 0<br>
+          Roots are <strong>real and distinct</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Quadratics.</div>
+        <div class="question-text">5. If one root of x² - 5x + k = 0 is 2, find k.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 4</div>
+          <div class="option" onclick="selectOption(this, true)">B) 6</div>
+          <div class="option" onclick="selectOption(this, false)">C) 8</div>
+          <div class="option" onclick="selectOption(this, false)">D) 10</div>
         </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: B) 6</strong><br>
+          Substitute x = 2:<br>
+          4 - 10 + k = 0<br>
+          k = <strong>6</strong>
+        </div>
+      </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
           <strong>Answer: B)</strong><br>
@@ -3115,62 +3271,91 @@ V_n method: if Tₙ = a·b·c (3 consecutive terms in GP):
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from AP/GP/HP.</div>
+        <div class="question-text">1. Find the 10th term of AP: 2, 5, 8, 11, ...</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 27</div>
+          <div class="option" onclick="selectOption(this, true)">B) 29</div>
+          <div class="option" onclick="selectOption(this, false)">C) 31</div>
+          <div class="option" onclick="selectOption(this, false)">D) 32</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of AP/GP/HP fundamentals.
+          <strong>Answer: B) 29</strong><br>
+          a = 2, d = 3<br>
+          T₁₀ = a + 9d = 2 + 9(3) = <strong>29</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from AP/GP/HP.</div>
+        <div class="question-text">2. Find sum of first 20 terms of GP: 2, 6, 18, ...</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 3²⁰ - 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) 3²⁰ - 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) 2(3²⁰ - 1)</div>
+          <div class="option" onclick="selectOption(this, false)">D) 3²¹ - 1</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this AP/GP/HP problem.
+          <strong>Answer: B) 3²⁰ - 1</strong><br>
+          a = 2, r = 3<br>
+          S₂₀ = a(rⁿ - 1)/(r - 1) = 2(3²⁰ - 1)/(3 - 1)<br>
+          = <strong>3²⁰ - 1</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from AP/GP/HP.</div>
+        <div class="question-text">3. If a, b, c are in HP, which relation is true?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) b = (a + c)/2</div>
+          <div class="option" onclick="selectOption(this, true)">B) b = 2ac/(a + c)</div>
+          <div class="option" onclick="selectOption(this, false)">C) b² = ac</div>
+          <div class="option" onclick="selectOption(this, false)">D) b = √(ac)</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex AP/GP/HP problem.
+          <strong>Answer: B) b = 2ac/(a + c)</strong><br>
+          If a, b, c in HP, then 1/a, 1/b, 1/c in AP<br>
+          1/b = (1/a + 1/c)/2<br>
+          2/b = (a + c)/(ac)<br>
+          b = <strong>2ac/(a + c)</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on AP/GP/HP.</div>
+        <div class="question-text">4. Find sum: 1 + 2 + 3 + ... + 50</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1250</div>
+          <div class="option" onclick="selectOption(this, true)">B) 1275</div>
+          <div class="option" onclick="selectOption(this, false)">C) 1300</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2550</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: B) 1275</strong><br>
+          Sₙ = n(n+1)/2<br>
+          S₅₀ = 50(51)/2 = <strong>1275</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <span class="question-difficulty difficulty-easy">Easy</span>
+        <div class="question-text">5. Find sum to infinity of GP: 1, 1/2, 1/4, 1/8, ...</div>
+        <div class="options">
+          <div class="option" onclick="selectOption(this, false)">A) 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 3</div>
+          <div class="option" onclick="selectOption(this, false)">D) ∞</div>
+        </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: B) 2</strong><br>
+          a = 1, r = 1/2<br>
+          S∞ = a/(1-r) = 1/(1-1/2) = <strong>2</strong>
+        </div>
+      </div>
         <div class="explanation">
           <strong>Answer: D)</strong><br>
           This is a common pattern in PGDBA exams for AP/GP/HP.
@@ -3276,81 +3461,92 @@ General: T_(r+1) = C(n,r)·xʳ where C(n,r)=n(n-1)...(n-r+1)/r!</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Binomial Theorem.</div>
+        <div class="question-text">1. Find the 5th term in the expansion of (x + 2)⁷.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 35x⁴</div>
+          <div class="option" onclick="selectOption(this, true)">B) 560x³</div>
+          <div class="option" onclick="selectOption(this, false)">C) 280x⁴</div>
+          <div class="option" onclick="selectOption(this, false)">D) 140x³</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Binomial Theorem fundamentals.
+          <strong>Answer: B) 560x³</strong><br>
+          T₅ = T₄₊₁ = C(7,4)·x³·2⁴<br>
+          = 35 · x³ · 16 = <strong>560x³</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Binomial Theorem.</div>
+        <div class="question-text">2. Find the coefficient of x⁵ in the expansion of (2x - 3)⁸.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) -12096</div>
+          <div class="option" onclick="selectOption(this, true)">B) -48384</div>
+          <div class="option" onclick="selectOption(this, false)">C) 48384</div>
+          <div class="option" onclick="selectOption(this, false)">D) 12096</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Binomial Theorem problem.
+          <strong>Answer: B) -48384</strong><br>
+          T_r+1 = C(8,r)·(2x)^(8-r)·(-3)^r<br>
+          For x⁵ term: 8-r = 5 → r = 3<br>
+          Coefficient = C(8,3)·2⁵·(-3)³<br>
+          = 56 · 32 · (-27) = <strong>-48384</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Binomial Theorem.</div>
+        <div class="question-text">3. In the expansion of (1 + x)ⁿ, if coefficients of 5th, 6th, and 7th terms are in AP, find n.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 7</div>
+          <div class="option" onclick="selectOption(this, true)">B) 14</div>
+          <div class="option" onclick="selectOption(this, false)">C) 11</div>
+          <div class="option" onclick="selectOption(this, false)">D) 10</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Binomial Theorem problem.
+          <strong>Answer: B) 14</strong><br>
+          Coefficients: C(n,4), C(n,5), C(n,6) in AP<br>
+          2·C(n,5) = C(n,4) + C(n,6)<br>
+          2·[n!/(5!(n-5)!)] = n!/(4!(n-4)!) + n!/(6!(n-6)!)<br>
+          Simplifying: n² - 21n + 98 = 0<br>
+          (n-7)(n-14) = 0<br>
+          n = 14 or 7. Check: n must be ≥ 6, both work, but <strong>n = 14</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Binomial Theorem.</div>
+        <div class="question-text">4. The sum of coefficients in (x + y)ⁿ equals which of the following?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) n!</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2ⁿ</div>
+          <div class="option" onclick="selectOption(this, false)">C) n²</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2^(n-1)</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Binomial Theorem.
+          <strong>Answer: B) 2ⁿ</strong><br>
+          Put x = y = 1 in (x+y)ⁿ<br>
+          (1+1)ⁿ = 2ⁿ<br>
+          This equals the sum of all binomial coefficients: <strong>2ⁿ</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Binomial Theorem.</div>
+        <div class="question-text">5. Find C(10, 3).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 30</div>
+          <div class="option" onclick="selectOption(this, true)">B) 120</div>
+          <div class="option" onclick="selectOption(this, false)">C) 720</div>
+          <div class="option" onclick="selectOption(this, false)">D) 252</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Binomial Theorem formula.
+          <strong>Answer: B) 120</strong><br>
+          C(10,3) = 10!/(3!·7!) = (10·9·8)/(3·2·1) = 720/6 = <strong>120</strong>
         </div>
       </div>
     </div>
@@ -3441,71 +3637,91 @@ RANK of a word = position when all arrangements sorted alphabetically
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Permutations & Combinations.</div>
+        <div class="question-text">1. In how many ways can 5 people be arranged in a row?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 25</div>
+          <div class="option" onclick="selectOption(this, false)">B) 60</div>
+          <div class="option" onclick="selectOption(this, true)">C) 120</div>
+          <div class="option" onclick="selectOption(this, false)">D) 720</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Permutations & Combinations fundamentals.
+          <strong>Answer: C) 120</strong><br>
+          Number of arrangements = 5! = 5 × 4 × 3 × 2 × 1 = <strong>120</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Permutations & Combinations.</div>
+        <div class="question-text">2. A committee of 4 people is to be formed from 7 men and 5 women. In how many ways can this be done if at least 1 woman must be included?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 490</div>
+          <div class="option" onclick="selectOption(this, true)">B) 460</div>
+          <div class="option" onclick="selectOption(this, false)">C) 350</div>
+          <div class="option" onclick="selectOption(this, false)">D) 420</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Permutations & Combinations problem.
+          <strong>Answer: B) 460</strong><br>
+          Total ways = C(12,4) = 495<br>
+          Ways with no women (all men) = C(7,4) = 35<br>
+          Ways with at least 1 woman = 495 - 35 = <strong>460</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Permutations & Combinations.</div>
+        <div class="question-text">3. How many arrangements of the word MATHEMATICS are there?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 4,989,600</div>
+          <div class="option" onclick="selectOption(this, true)">B) 4,989,600</div>
+          <div class="option" onclick="selectOption(this, false)">C) 39,916,800</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1,663,200</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Permutations & Combinations problem.
+          <strong>Answer: B) 4,989,600</strong><br>
+          MATHEMATICS has 11 letters:<br>
+          M-2, A-2, T-2, H-1, E-1, I-1, C-1, S-1<br>
+          Arrangements = 11!/(2!×2!×2!) = 39,916,800/8 = <strong>4,989,600</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Permutations & Combinations.</div>
+        <div class="question-text">4. Find the number of ways to arrange the letters of BANANA.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 720</div>
+          <div class="option" onclick="selectOption(this, false)">B) 120</div>
+          <div class="option" onclick="selectOption(this, true)">C) 60</div>
+          <div class="option" onclick="selectOption(this, false)">D) 30</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Permutations & Combinations.
+          <strong>Answer: C) 60</strong><br>
+          BANANA has 6 letters with repetitions:<br>
+          B-1, A-3, N-2<br>
+          Arrangements = 6!/(3!×2!) = 720/12 = <strong>60</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Permutations & Combinations.</div>
+        <div class="question-text">5. Find C(8,3) + C(8,5).</div>
+        <div class="options">
+          <div class="option" onclick="selectOption(this, false)">A) 84</div>
+          <div class="option" onclick="selectOption(this, true)">B) 112</div>
+          <div class="option" onclick="selectOption(this, false)">C) 168</div>
+          <div class="option" onclick="selectOption(this, false)">D) 280</div>
+        </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: B) 112</strong><br>
+          C(8,3) = 8!/(3!×5!) = 56<br>
+          C(8,5) = C(8,3) = 56 (using symmetry)<br>
+          Sum = 56 + 56 = <strong>112</strong>
+        </div>
+      </div>
         <div class="options">
           <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
           <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
@@ -3627,50 +3843,96 @@ Sum of normals: X+Y ~ N(μ₁+μ₂, σ₁²+σ₂²)  [independent]</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Probability.</div>
+        <div class="question-text">1. A die is rolled. What is the probability of getting an even number?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1/3</div>
+          <div class="option" onclick="selectOption(this, true)">B) 1/2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 2/3</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1/6</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Probability fundamentals.
+          <strong>Answer: B) 1/2</strong><br>
+          Even numbers on a die: {2, 4, 6}<br>
+          P(even) = 3 favorable outcomes / 6 total outcomes = <strong>1/2</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Probability.</div>
+        <div class="question-text">2. A bag contains 5 red and 3 blue balls. Two balls are drawn without replacement. Find P(both red).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 25/64</div>
+          <div class="option" onclick="selectOption(this, true)">B) 5/14</div>
+          <div class="option" onclick="selectOption(this, false)">C) 15/28</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1/4</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Probability problem.
+          <strong>Answer: B) 5/14</strong><br>
+          P(1st red) = 5/8<br>
+          P(2nd red | 1st red) = 4/7<br>
+          P(both red) = (5/8) × (4/7) = 20/56 = <strong>5/14</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Probability.</div>
+        <div class="question-text">3. A disease affects 1% of population. A test is 90% accurate. If a person tests positive, what is P(has disease)?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 90%</div>
+          <div class="option" onclick="selectOption(this, false)">B) 50%</div>
+          <div class="option" onclick="selectOption(this, true)">C) ≈ 8.3%</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1%</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Probability problem.
+          <strong>Answer: C) ≈ 8.3%</strong><br>
+          Using Bayes' theorem:<br>
+          P(D) = 0.01, P(+|D) = 0.9, P(+|D') = 0.1<br>
+          P(D|+) = P(+|D)×P(D) / [P(+|D)×P(D) + P(+|D')×P(D')]<br>
+          = (0.9×0.01) / [(0.9×0.01) + (0.1×0.99)]<br>
+          = 0.009 / 0.108 ≈ <strong>8.3%</strong>
         </div>
+      </div>
+
+      <div class="question-card">
+        <span class="question-difficulty difficulty-medium">Medium</span>
+        <div class="question-text">4. If P(A) = 0.6, P(B) = 0.4, and P(A∪B) = 0.8, find P(A∩B).</div>
+        <div class="options">
+          <div class="option" onclick="selectOption(this, false)">A) 0.24</div>
+          <div class="option" onclick="selectOption(this, true)">B) 0.2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 0.4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 0.6</div>
+        </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: B) 0.2</strong><br>
+          Using addition rule:<br>
+          P(A∪B) = P(A) + P(B) - P(A∩B)<br>
+          0.8 = 0.6 + 0.4 - P(A∩B)<br>
+          P(A∩B) = 1.0 - 0.8 = <strong>0.2</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <span class="question-difficulty difficulty-easy">Easy</span>
+        <div class="question-text">5. Two coins are tossed. What is P(at least one head)?</div>
+        <div class="options">
+          <div class="option" onclick="selectOption(this, false)">A) 1/4</div>
+          <div class="option" onclick="selectOption(this, false)">B) 1/2</div>
+          <div class="option" onclick="selectOption(this, true)">C) 3/4</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1</div>
+        </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: C) 3/4</strong><br>
+          Sample space: {HH, HT, TH, TT}<br>
+          At least one head: {HH, HT, TH}<br>
+          P(at least one H) = 3/4<br>
+          Or: 1 - P(no heads) = 1 - 1/4 = <strong>3/4</strong>
+        </div>
+      </div>
       </div>
 
       <div class="question-card">
@@ -3799,81 +4061,91 @@ Trace properties:
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Matrices & Determinants.</div>
+        <div class="question-text">1. Find the determinant of A = [[2, 3], [1, 4]].</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 11</div>
+          <div class="option" onclick="selectOption(this, true)">B) 5</div>
+          <div class="option" onclick="selectOption(this, false)">C) 7</div>
+          <div class="option" onclick="selectOption(this, false)">D) -5</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Matrices & Determinants fundamentals.
+          <strong>Answer: B) 5</strong><br>
+          For 2×2 matrix: det(A) = ad - bc<br>
+          det(A) = (2)(4) - (3)(1) = 8 - 3 = <strong>5</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Matrices & Determinants.</div>
+        <div class="question-text">2. If A = [[1, 2], [3, 4]], find A⁻¹.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) [[-2, 1], [3/2, -1/2]]</div>
+          <div class="option" onclick="selectOption(this, false)">B) [[4, -2], [-3, 1]]</div>
+          <div class="option" onclick="selectOption(this, false)">C) [[1, -2], [-3, 4]]</div>
+          <div class="option" onclick="selectOption(this, false)">D) No inverse</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Matrices & Determinants problem.
+          <strong>Answer: A) [[-2, 1], [3/2, -1/2]]</strong><br>
+          det(A) = 1×4 - 2×3 = -2<br>
+          A⁻¹ = (1/det)[[d, -b], [-c, a]]<br>
+          A⁻¹ = (1/-2)[[4, -2], [-3, 1]] = <strong>[[-2, 1], [3/2, -1/2]]</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Matrices & Determinants.</div>
+        <div class="question-text">3. Find eigenvalues of A = [[3, 1], [0, 2]].</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1, 5</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2, 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) 0, 5</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1, 2</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Matrices & Determinants problem.
+          <strong>Answer: B) 2, 3</strong><br>
+          Characteristic equation: det(A - λI) = 0<br>
+          det([[3-λ, 1], [0, 2-λ]]) = (3-λ)(2-λ)<br>
+          (3-λ)(2-λ) = 0<br>
+          λ = 3 or λ = 2, so eigenvalues are <strong>2, 3</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Matrices & Determinants.</div>
+        <div class="question-text">4. If A is 3×3 with det(A) = 6, find det(2A).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 12</div>
+          <div class="option" onclick="selectOption(this, false)">B) 36</div>
+          <div class="option" onclick="selectOption(this, true)">C) 48</div>
+          <div class="option" onclick="selectOption(this, false)">D) 216</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Matrices & Determinants.
+          <strong>Answer: C) 48</strong><br>
+          For n×n matrix: det(kA) = k^n · det(A)<br>
+          Here n = 3, so det(2A) = 2³ × det(A)<br>
+          det(2A) = 8 × 6 = <strong>48</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Matrices & Determinants.</div>
+        <div class="question-text">5. Find the rank of A = [[1, 2, 3], [2, 4, 6]].</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) 1</div>
+          <div class="option" onclick="selectOption(this, false)">B) 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 3</div>
+          <div class="option" onclick="selectOption(this, false)">D) 0</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Direct application of Matrices & Determinants formula.
+          <strong>Answer: A) 1</strong><br>
+          Second row = 2 × first row<br>
+          Rows are linearly dependent<br>
+          Only 1 linearly independent row, so rank = <strong>1</strong>
         </div>
       </div>
     </div>
@@ -3957,79 +4229,97 @@ To identify which bisector is acute/obtuse:
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Straight Lines.</div>
+        <div class="question-text">1. Find the slope of the line passing through (2, 3) and (4, 7).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) 2</div>
+          <div class="option" onclick="selectOption(this, false)">C) 3</div>
+          <div class="option" onclick="selectOption(this, false)">D) 4</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Straight Lines fundamentals.
+          <strong>Answer: B) 2</strong><br>
+          Slope = (y₂ - y₁)/(x₂ - x₁)<br>
+          m = (7 - 3)/(4 - 2) = 4/2 = <strong>2</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Straight Lines.</div>
+        <div class="question-text">2. Find the equation of line passing through (1, 2) with slope 3.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) y = 3x + 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) y = 3x - 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) y = 3x + 2</div>
+          <div class="option" onclick="selectOption(this, false)">D) y = 2x + 3</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Straight Lines problem.
+          <strong>Answer: B) y = 3x - 1</strong><br>
+          Point-slope form: y - y₁ = m(x - x₁)<br>
+          y - 2 = 3(x - 1)<br>
+          y - 2 = 3x - 3<br>
+          y = 3x - 1
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Straight Lines.</div>
+        <div class="question-text">3. Find the perpendicular distance from point (3, 4) to line 3x + 4y - 10 = 0.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2.5</div>
+          <div class="option" onclick="selectOption(this, true)">B) 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) 1.5</div>
+          <div class="option" onclick="selectOption(this, false)">D) 4</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Straight Lines problem.
+          <strong>Answer: B) 3</strong><br>
+          Distance = |ax₁ + by₁ + c|/√(a² + b²)<br>
+          d = |3(3) + 4(4) - 10|/√(3² + 4²)<br>
+          d = |9 + 16 - 10|/√(9 + 16)<br>
+          d = |15|/√25 = 15/5 = <strong>3</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Straight Lines.</div>
+        <div class="question-text">4. Find angle between lines y = x and y = √3x.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) 45°</div>
+          <div class="option" onclick="selectOption(this, true)">B) 30°</div>
+          <div class="option" onclick="selectOption(this, false)">C) 60°</div>
+          <div class="option" onclick="selectOption(this, false)">D) 90°</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Straight Lines.
+          <strong>Answer: B) 30°</strong><br>
+          Slopes: m₁ = 1, m₂ = √3<br>
+          tan θ = |(m₂ - m₁)/(1 + m₁m₂)|<br>
+          tan θ = |√3 - 1|/(1 + √3)<br>
+          tan θ = (√3 - 1)/(1 + √3) = 1/√3<br>
+          θ = <strong>30°</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Straight Lines.</div>
+        <div class="question-text">5. Find x-intercept of line 2x + 3y = 6.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 2</div>
+          <div class="option" onclick="selectOption(this, true)">B) 3</div>
+          <div class="option" onclick="selectOption(this, false)">C) 6</div>
+          <div class="option" onclick="selectOption(this, false)">D) 1</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
+          <strong>Answer: B) 3</strong><br>
+          For x-intercept, put y = 0:<br>
+          2x + 3(0) = 6<br>
+          2x = 6<br>
+          x = <strong>3</strong>
+        </div>
+      </div>
           <strong>Answer: B)</strong><br>
           Direct application of Straight Lines formula.
         </div>
@@ -4250,79 +4540,97 @@ Coaxial circles: all have same radical axis</div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Circles.</div>
+        <div class="question-text">1. Find the center and radius of circle x² + y² - 4x + 6y - 12 = 0.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) Center (2, -3), radius 5</div>
+          <div class="option" onclick="selectOption(this, false)">B) Center (-2, 3), radius 5</div>
+          <div class="option" onclick="selectOption(this, false)">C) Center (2, -3), radius 25</div>
+          <div class="option" onclick="selectOption(this, false)">D) Center (4, -6), radius 12</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Circles fundamentals.
+          <strong>Answer: A) Center (2, -3), radius 5</strong><br>
+          Rewrite as (x-h)² + (y-k)² = r²:<br>
+          x² - 4x + y² + 6y = 12<br>
+          (x² - 4x + 4) + (y² + 6y + 9) = 12 + 4 + 9<br>
+          (x - 2)² + (y + 3)² = 25<br>
+          Center: <strong>(2, -3)</strong>, radius: <strong>5</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Circles.</div>
+        <div class="question-text">2. Find the equation of circle with center (3, -2) and radius 4.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) (x - 3)² + (y + 2)² = 4</div>
+          <div class="option" onclick="selectOption(this, true)">B) (x - 3)² + (y + 2)² = 16</div>
+          <div class="option" onclick="selectOption(this, false)">C) (x + 3)² + (y - 2)² = 16</div>
+          <div class="option" onclick="selectOption(this, false)">D) x² + y² - 6x + 4y = 3</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Circles problem.
+          <strong>Answer: B) (x - 3)² + (y + 2)² = 16</strong><br>
+          Standard form: (x - h)² + (y - k)² = r²<br>
+          With center (3, -2) and radius 4:<br>
+          <strong>(x - 3)² + (y + 2)² = 16</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Circles.</div>
+        <div class="question-text">3. Find length of tangent from point (5, 12) to circle x² + y² = 169.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) 5</div>
+          <div class="option" onclick="selectOption(this, false)">C) 12</div>
+          <div class="option" onclick="selectOption(this, true)">B) 0</div>
+          <div class="option" onclick="selectOption(this, false)">D) 13</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: C)</strong><br>
-          Detailed solution with multiple steps for this complex Circles problem.
+          <strong>Answer: B) 0</strong><br>
+          Check if point is on circle: 5² + 12² = 25 + 144 = 169 ✓<br>
+          Since the point (5, 12) lies on the circle x² + y² = 169,<br>
+          the length of tangent is <strong>0</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">4. Typical PGDBA exam question on Circles.</div>
+        <div class="question-text">4. Find the equation of circle passing through (0, 0), (4, 0), and (0, 3).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">D) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) x² + y² - 4x - 3y = 0</div>
+          <div class="option" onclick="selectOption(this, true)">B) x² + y² - 4x - 3y = 0</div>
+          <div class="option" onclick="selectOption(this, false)">C) x² + y² + 4x + 3y = 0</div>
+          <div class="option" onclick="selectOption(this, false)">D) x² + y² = 25</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: D)</strong><br>
-          This is a common pattern in PGDBA exams for Circles.
+          <strong>Answer: B) x² + y² - 4x - 3y = 0</strong><br>
+          General form: x² + y² + 2gx + 2fy + c = 0<br>
+          Substitute points:<br>
+          (0,0): c = 0<br>
+          (4,0): 16 + 8g = 0 → g = -2<br>
+          (0,3): 9 + 6f = 0 → f = -3/2<br>
+          Equation: <strong>x² + y² - 4x - 3y = 0</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">5. Direct formula application for Circles.</div>
+        <div class="question-text">5. What is the radius of circle x² + y² = 25?</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) 5</div>
+          <div class="option" onclick="selectOption(this, false)">B) 25</div>
+          <div class="option" onclick="selectOption(this, false)">C) 10</div>
+          <div class="option" onclick="selectOption(this, false)">D) √25</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
+          <strong>Answer: A) 5</strong><br>
+          Standard form: x² + y² = r²<br>
+          Here r² = 25, so r = √25 = <strong>5</strong>
+        </div>
+      </div>
           <strong>Answer: B)</strong><br>
           Direct application of Circles formula.
         </div>
@@ -4402,43 +4710,94 @@ Diameter of conic: locus of midpoints of parallel chords
 
       <div class="question-card">
         <span class="question-difficulty difficulty-easy">Easy</span>
-        <div class="question-text">1. Fundamental concept from Parabola.</div>
+        <div class="question-text">1. Find the focus of parabola y² = 8x.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, true)">A) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, true)">A) (2, 0)</div>
+          <div class="option" onclick="selectOption(this, false)">B) (4, 0)</div>
+          <div class="option" onclick="selectOption(this, false)">C) (0, 2)</div>
+          <div class="option" onclick="selectOption(this, false)">D) (8, 0)</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: A)</strong><br>
-          This tests basic understanding of Parabola fundamentals.
+          <strong>Answer: A) (2, 0)</strong><br>
+          Standard form: y² = 4ax<br>
+          Here 4a = 8 → a = 2<br>
+          Focus is at (a, 0) = <strong>(2, 0)</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-medium">Medium</span>
-        <div class="question-text">2. Application problem from Parabola.</div>
+        <div class="question-text">2. Find the equation of directrix of parabola x² = 12y.</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">B) Correct Answer</div>
-          <div class="option" onclick="selectOption(this, false)">C) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
+          <div class="option" onclick="selectOption(this, false)">A) y = 3</div>
+          <div class="option" onclick="selectOption(this, true)">B) y = -3</div>
+          <div class="option" onclick="selectOption(this, false)">C) x = -3</div>
+          <div class="option" onclick="selectOption(this, false)">D) y = -12</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
         <div class="explanation">
-          <strong>Answer: B)</strong><br>
-          Step-by-step solution for this Parabola problem.
+          <strong>Answer: B) y = -3</strong><br>
+          Standard form: x² = 4ay<br>
+          Here 4a = 12 → a = 3<br>
+          Directrix is y = -a = <strong>-3</strong>
         </div>
       </div>
 
       <div class="question-card">
         <span class="question-difficulty difficulty-hard">Hard</span>
-        <div class="question-text">3. Advanced problem combining concepts from Parabola.</div>
+        <div class="question-text">3. Find the equation of tangent to y² = 4x at point (1, 2).</div>
         <div class="options">
-          <div class="option" onclick="selectOption(this, false)">A) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, false)">B) Incorrect Option</div>
-          <div class="option" onclick="selectOption(this, true)">C) Correct Answer</div>
+          <div class="option" onclick="selectOption(this, false)">A) y = x + 1</div>
+          <div class="option" onclick="selectOption(this, true)">B) y = x + 1</div>
+          <div class="option" onclick="selectOption(this, false)">C) y = 2x</div>
+          <div class="option" onclick="selectOption(this, false)">D) 2y = x + 3</div>
+        </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: B) y = x + 1</strong><br>
+          Tangent formula: yy₁ = 2a(x + x₁)<br>
+          Here a = 1, (x₁,y₁) = (1,2)<br>
+          y(2) = 2(1)(x + 1)<br>
+          2y = 2x + 2<br>
+          <strong>y = x + 1</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <span class="question-difficulty difficulty-medium">Medium</span>
+        <div class="question-text">4. Find the vertex of parabola (y-2)² = 8(x-3).</div>
+        <div class="options">
+          <div class="option" onclick="selectOption(this, false)">A) (2, 3)</div>
+          <div class="option" onclick="selectOption(this, true)">B) (3, 2)</div>
+          <div class="option" onclick="selectOption(this, false)">C) (0, 0)</div>
+          <div class="option" onclick="selectOption(this, false)">D) (8, 3)</div>
+        </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: B) (3, 2)</strong><br>
+          Standard form: (y-k)² = 4a(x-h)<br>
+          Vertex is at (h, k)<br>
+          Comparing: h = 3, k = 2<br>
+          Vertex = <strong>(3, 2)</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <span class="question-difficulty difficulty-easy">Easy</span>
+        <div class="question-text">5. What is the axis of symmetry of parabola y² = 4px?</div>
+        <div class="options">
+          <div class="option" onclick="selectOption(this, true)">A) x-axis</div>
+          <div class="option" onclick="selectOption(this, false)">B) y-axis</div>
+          <div class="option" onclick="selectOption(this, false)">C) y = x</div>
+          <div class="option" onclick="selectOption(this, false)">D) y = -x</div>
+        </div>
+        <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
+        <div class="explanation">
+          <strong>Answer: A) x-axis</strong><br>
+          For parabola y² = 4px, the axis of symmetry is the <strong>x-axis</strong> (y = 0)
+        </div>
+      </div>
           <div class="option" onclick="selectOption(this, false)">D) Incorrect Option</div>
         </div>
         <button class="show-answer-btn" onclick="toggleExplanation(this)">Show Answer</button>
